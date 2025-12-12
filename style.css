@@ -1,0 +1,238 @@
+:root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+
+    /* Theme Colors (Default Fallbacks) */
+    --theme-primary: #3b82f6;
+    --theme-glow: rgba(59, 130, 246, 0.5);
+
+    /* Specific Theme Palettes will be handled via classes or inline styles from JS */
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: 'Outfit', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Center vertically if content is short, or top if long */
+    align-items: start;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
+.main-container {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.timers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    width: 100%;
+}
+
+/* Card Styles */
+.timer-container-wrapper {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.big-number {
+    font-size: 6rem;
+    font-weight: 700;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.1);
+    text-shadow: 0 0 20px var(--theme-glow);
+    transition: all 0.3s ease;
+    min-width: 60px;
+}
+
+.timer-card {
+    background: var(--card-bg);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timer-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.timer-card.overtime {
+    animation: pulse-border 2s infinite;
+}
+
+@keyframes pulse-border {
+    0% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+        border-color: rgba(239, 68, 68, 0.8);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+        border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+        border-color: rgba(239, 68, 68, 0.8);
+    }
+}
+
+/* Header & Controls */
+.card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.duration-controls {
+    display: flex;
+    justify-content: space-between;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 0.5rem;
+    border-radius: 0.75rem;
+}
+
+.duration-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    position: relative;
+    overflow: hidden;
+}
+
+.duration-btn.active {
+    background: var(--theme-primary);
+    color: white;
+    box-shadow: 0 0 15px var(--theme-glow);
+}
+
+.duration-btn:hover:not(.active) {
+    color: white;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Time Display */
+.title {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    text-align: center;
+    margin: 0;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.time-display {
+    font-size: 3.5rem;
+    font-weight: 700;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 20px var(--theme-glow);
+    color: white;
+}
+
+/* Status & Progress */
+.status-message {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    min-height: 1.2em;
+}
+
+.progress-container {
+    margin: 1rem 0;
+}
+
+.progress-bar-wrapper {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--theme-primary);
+    width: 0%;
+    /* Default */
+    border-radius: 4px;
+    box-shadow: 0 0 10px var(--theme-glow);
+    transition: width 1s linear;
+}
+
+/* Overtime specific styles */
+.timer-card.overtime .progress-bar {
+    background: #ef4444;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+    width: 100% !important;
+    /* Force full width in overtime? Or keep 0? User asked for 0 before but maybe visual indicator is better. Sticking to 0 logic or full red bar? User logic: "progressPercentage = 0" in old code. I'll stick to that but maybe Pulse the container */
+}
+
+/* Action Button */
+.reset-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--theme-primary);
+    color: var(--theme-primary);
+    padding: 1rem;
+    border-radius: 0.75rem;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    width: 100%;
+    margin-top: auto;
+}
+
+.reset-btn:hover {
+    background: var(--theme-primary);
+    color: white;
+    box-shadow: 0 0 20px var(--theme-glow);
+}
+
+.reset-btn:active {
+    transform: scale(0.98);
+}
+
+@media (max-width: 600px) {
+    .timers-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .big-number {
+        font-size: 4rem;
+    }
+
+    .time-display {
+        font-size: 2.5rem;
+    }
+}
